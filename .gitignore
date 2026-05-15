@@ -1,0 +1,38 @@
+# Unreal generated output
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# Generated project files
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.opensdf
+*.sdf
+*.suo
+*.VC.db
+*.VC.opendb
+*.xcodeproj/
+*.xcworkspace/
+
+# Local editor and assistant state
+.claude/
+.codex/
+.mcp.json
+Plugins/Developer/RiderLink/
+
+# Logs and crash dumps
+*.log
+*.dmp
+*.pdb
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Keep source, config, docs, content assets, and project descriptors versioned.
