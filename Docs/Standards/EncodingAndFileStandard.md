@@ -51,6 +51,20 @@
 
 根目录的 `AGENTS.md` 和 `CLAUDE.md` 是项目文档入口，应提交；`.codex/` 和 `.claude/` 目录仍然视为本地工具状态。
 
+## AI Runtime Data
+
+允许存在项目级 AI 运行时目录：
+
+```text
+AI/ue-build-skill/
+  state.json
+  references/build-error-kb.md
+```
+
+该目录用于 `ue-build` skill 记录项目构建选择和可复用构建错误知识。`state.json` 可以由 `ue-build` 在构建选择确认后更新；`build-error-kb.md` 只有在用户批准后才能新增或修改。
+
+不要把本机 skill 安装目录中的脚本或参考资料复制进项目，除非用户明确要求。Skill 安装目录是只读工具来源，项目运行时数据才放在 `AI/ue-build-skill/`。
+
 ## Formatting
 
 不要在同一次变更中混合：
@@ -69,8 +83,8 @@
 - Source 文件。
 - Config 文件。
 - Content 资产。
-- Docs 旧文档。
+- Docs 文档。
 - Plugin。
 - Build 或工具脚本。
 
-本规范生成后，旧 Docs 不再作为事实来源，但是否删除旧文档由用户单独决定。
+删除任何项目文档前都必须先获得用户确认。

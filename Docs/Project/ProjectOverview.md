@@ -9,6 +9,7 @@
 - Gameplay loop：英雄、技能、目标点、胜负流程。
 - Multiplayer engineering：Dedicated Server、Replication、多人状态同步。
 - Systems design：GAS、OnlineFacade、Subsystem、数据驱动规则。
+- Asset management：Asset Manager、软引用、异步加载、预加载和运行时资产生命周期。
 - UI and presentation：Common UI、HUD、菜单、结果展示。
 - Tooling and workflow：文档、验证流程、AI 协作、打包说明。
 
@@ -30,8 +31,9 @@
 1. 稳定的多人核心流程。
 2. 数据驱动的玩法规则。
 3. 可展示的英雄技能和 UI。
-4. 可复用的工程规范和验证流程。
-5. 少量有代表性的视觉包装。
+4. 可维护的资产管理和加载流程。
+5. 可复用的工程规范和验证流程。
+6. 少量有代表性的视觉包装。
 
 美术资产不是项目核心竞争点。图片类资产可以使用 AI 生成；模型、场景、动画优先使用 Epic 免费资产或保持灰盒。
 
@@ -43,7 +45,7 @@
 
 ## Source Of Truth
 
-本规范体系生成后，旧 `Docs` 内容不再作为事实来源。新的项目规范以以下文件为主：
+项目规范以以下文件为主：
 
 - `Docs/Project/ProjectOverview.md`
 - `Docs/Project/TechnicalDirection.md`
@@ -51,4 +53,4 @@
 - `Docs/AI/AIContext.md`
 - `Docs/Testing/ValidationStandard.md`
 
-如果旧文档、入口文件、代码现状或用户要求互相冲突，AI 必须列出冲突并交由用户裁决。
+如果入口文件、代码现状、项目规范或用户要求互相冲突，AI 必须列出冲突并交由用户裁决。

@@ -1,6 +1,6 @@
 # AscendantArena Agent Entry
 
-本文件是 Codex 和通用 AI Agent 的项目入口。它只提供读取顺序和工作边界；完整规范以 `Docs/` 下的新规范文档为准。
+本文件是 Codex 和通用 AI Agent 的项目入口。它只提供读取顺序和工作边界；完整规范以 `Docs/` 下的规范文档为准。
 
 ## Required Reading
 
@@ -15,8 +15,10 @@
 
 按任务类型补充阅读：
 
-- 资产、DataAsset、Content 目录变更：`Docs/Standards/AssetAndDataStandard.md`
+- 资产、DataAsset、Content 目录、Asset Manager、软引用或异步加载变更：`Docs/Standards/AssetAndDataStandard.md`
 - 编译、运行、多人或 Steam 验证：`Docs/Testing/ValidationStandard.md`
+
+UE C++ 编译任务应使用本机 Codex skill `ue-build`。该 skill 负责解析 `.uproject` 的 `EngineAssociation`、预览 `Build.bat` 命令、执行 UBT 编译，并在失败后按证据和 KB 流程处理。
 
 ## Project Rules
 
@@ -47,8 +49,10 @@
 - 批量格式化。
 - 大规模重命名或移动文件。
 - 修改 C++ 模块边界、Build.cs 依赖、插件结构或 GameFeature 结构。
-- 删除旧文档、资产、Source、Config 或 Content 文件。
+- 删除文档、资产、Source、Config 或 Content 文件。
 
 ## Validation
 
 代码任务默认至少尝试编译并报告结果。无法验证 Dedicated Server、Steam、多客户端或 Editor 场景时，必须明确说明限制。
+
+涉及 UE C++ 编译时，优先使用 `ue-build` skill。不要静默切换 Engine，不要在未经用户确认时修复 `.Build.cs`、`.Target.cs`、`.uproject`、插件、SDK、环境变量或引擎文件。

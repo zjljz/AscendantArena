@@ -16,6 +16,7 @@ C++ 应负责：
 - Match Flow。
 - OnlineFacade。
 - Subsystem。
+- 资产加载边界和运行时资产生命周期。
 - 数据验证。
 - 关键 Gameplay 状态机。
 

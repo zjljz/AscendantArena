@@ -1,6 +1,6 @@
 # AscendantArena ClaudeCode Entry
 
-本文件是 ClaudeCode 的项目入口。不要在这里复制完整规范；项目规范以 `Docs/` 下的新文档为准。
+本文件是 ClaudeCode 的项目入口。不要在这里复制完整规范；项目规范以 `Docs/` 下的文档为准。
 
 ## Read First
 
@@ -15,8 +15,10 @@
 
 按任务类型补充阅读：
 
-- 资产和数据：`Docs/Standards/AssetAndDataStandard.md`
+- 资产、数据、Asset Manager、软引用或异步加载：`Docs/Standards/AssetAndDataStandard.md`
 - 验证和测试：`Docs/Testing/ValidationStandard.md`
+
+UE C++ 编译任务应使用同一个 `ue-build` skill，并遵循 `Docs/Testing/ValidationStandard.md` 中的构建安全流程。
 
 ## Working Rules
 
@@ -30,3 +32,5 @@
 ## Validation
 
 代码变更默认需要尝试编译。无法执行 Dedicated Server、Steam、Editor 或多客户端验证时，必须在结果中说明原因和剩余风险。
+
+编译 UE C++ 时，必须通过 `ue-build` 解析项目关联 Engine 并预览构建命令。不要静默切换引擎版本。构建前应明确 `.uproject`、Engine、Target、Platform、Configuration 和实际命令；构建失败后的修复必须先获得用户确认。

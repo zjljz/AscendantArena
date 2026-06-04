@@ -21,8 +21,8 @@
 
 - 文件路径正确。
 - Markdown 可读。
-- 不依赖旧 Docs 作为事实来源。
-- 新文档之间没有明显冲突。
+- 不依赖规范文件清单之外的文档作为事实来源。
+- 规范文档之间没有明显冲突。
 - 文档声明 `UTF-8` 编码要求。
 
 ## C++ Build Validation
@@ -35,6 +35,61 @@
 
 具体命令可以根据本机 UE 安装路径调整。报告时必须写明实际运行的命令或说明未运行原因。
 
+## UE Build Skill
+
+Codex 或 ClaudeCode 进行 UE C++ 编译时，优先使用同一个 skill `ue-build`。
+
+`ue-build` 的默认范围：
+
+- 只执行 C++ 编译。
+- 通过项目关联的 Unreal Engine 调用 `Engine/Build/BatchFiles/Build.bat`。
+- 不默认 cook、package、BuildCookRun 或编译完整引擎。
+
+构建前必须预览：
+
+- `.uproject`。
+- 项目运行时目录：`AI/ue-build-skill/`。
+- 状态文件：`AI/ue-build-skill/state.json`。
+- 项目 KB：`AI/ue-build-skill/references/build-error-kb.md`。
+- Engine 路径和置信度。
+- Target name。
+- Target type。
+- Platform。
+- Configuration。
+- 完整 `Build.bat` 命令。
+
+默认构建选择：
+
+- 用户指定优先。
+- 否则读取有效的 `AI/ue-build-skill/state.json`。
+- 否则默认 `Development Editor` / `Win64`。
+
+禁止行为：
+
+- 静默切换到非项目关联 Engine。
+- 在 Engine 解析不明确时继续构建。
+- 未经用户确认修复代码、`.Build.cs`、`.Target.cs`、`.uproject`、`.uplugin`、SDK、环境变量、项目设置或引擎文件。
+
+构建失败时，报告至少包含：
+
+- 实际命令。
+- `.uproject`。
+- Engine 路径。
+- Target / Configuration / Platform。
+- Exit code。
+- 第一个有意义的 compiler 或 UBT error。
+- 相关文件和行号。
+
+修复流程：
+
+1. 查询项目 KB：`AI/ue-build-skill/references/build-error-kb.md`。
+2. 如果项目 KB 不存在，只将 skill 安装目录的 starter KB 作为只读参考。
+3. 提出批量修复计划，列出可能触碰的文件或环境区域。
+4. 等待用户批准。
+5. 获批后再修改和重建。
+
+当失败被修复且后续构建成功时，AI 应判断是否值得把问题写入项目 KB。只有错误签名稳定、根因清晰、修复模式可复用且不是一次性项目私有问题时，才建议新增 KB 条目；写入 KB 前必须获得用户确认。
+
 ## Editor Validation
 
 涉及资产、Blueprint、UI、Map、DataAsset 时，建议验证：
@@ -42,9 +97,21 @@
 - Editor 可打开项目。
 - 相关 Blueprint 无编译错误。
 - 相关 DataAsset 可加载。
+- 关键软引用和 Primary Asset id 可解析。
+- 异步加载路径有失败日志或 fallback。
 - Test map 或目标 map 可打开。
 
 如果无法打开 Editor，需要明确说明。
+
+## Asset Loading Validation
+
+涉及 Asset Manager、软引用、Primary Asset、预加载或异步加载时，建议验证：
+
+- 目标资产能通过配置的加载路径解析。
+- 异步加载完成前不会访问未加载对象。
+- 加载失败时有可诊断日志和安全 fallback。
+- Dedicated Server 不加载纯客户端表现资产。
+- 关键流程没有新增明显同步加载卡顿点。
 
 ## Dedicated Server Validation
 

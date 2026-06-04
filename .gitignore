@@ -24,6 +24,7 @@ Build/
 .codex/
 .mcp.json
 Plugins/Developer/RiderLink/
+AI/*
 
 # Logs and crash dumps
 *.log
